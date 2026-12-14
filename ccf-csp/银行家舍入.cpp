@@ -1,53 +1,65 @@
 #include <iostream>
-#include <string>
-
+#include <algorithm>
+#include <cmath>
 using namespace std;
-int main()
+
+typedef long long i64;
+
+int standards[10000];
+int banks[10000];
+
+signed main()
 {
     int n;
     cin >> n;
-
-    int R1[110];
-    int R2[110];
-
-    for (int i = 1; i <= n; i++)
+    for (int i = 0; i < n; i++)
     {
-        string s;
-        cin >> s;
+        char dot;
+        int a, b;
+        cin >> a >> dot >> b;
+        bool standard = false;
+        if (b >= 5 && b <= 9)
+        {
+            standard = true;
+        }
 
-        string sf;
-        sf = s.substr(0, s.length() - 2);
-        int a;
-        a = stoi(sf);
-
-        int b;
-        b = s[s.length() - 1] - '0';
-
-        if (b <= 4)
-            R1[i] = a;
+        if (standard)
+        {
+            standards[i] = a + 1;
+        }
         else
-            R1[i] = a + 1;
-
-        R2[i] = R1[i];
-
+        {
+            standards[i] = a;
+        }
+        bool bank = false;
         if (b == 5)
         {
+            bank = true;
+        }
+        if (bank)
+        {
             if (a % 2 == 0)
-                R2[i] = a;
+            {
+                banks[i] = a;
+            }
+            else
+            {
+                banks[i] = a + 1;
+            }
+        }
+        else
+        {
+            banks[i] = standards[i];
         }
     }
 
-    for (int i = 1; i <= n - 1; i++)
+    for (int i = 0; i < n; i++)
     {
-        cout << R1[i] << " ";
+        cout << standards[i] << " ";
     }
-    cout << R1[n] << endl;
-
-    for (int i = 1; i <= n - 1; i++)
+    cout << "\n";
+    for (int i = 0; i < n; i++)
     {
-        cout << R2[i] << " ";
+        cout << banks[i] << " ";
     }
-    cout << R2[n] << endl;
-
-    return 0;
 }

@@ -1,31 +1,45 @@
-#include <algorithm>
-#include <iostream>
+#include <bits/stdc++.h>
+
 using namespace std;
 
-int main()
+string toBase(long long n, int k)
 {
-    int n, count = 0;
-    cin >> n;
-
-    while (n--)
+    if (n == 0)
+        return "0";
+    string s;
+    while (n > 0)
     {
-        int a;
-        cin >> a;
-
-        int one = 0, zero = 0;
-        while (a > 0)
-        {
-            if (a & 1)
-                one++;
-            else
-                zero++;
-            a >>= 1;
-        }
-
-        if (one == zero)
-            count++;
+        int d = n % k;
+        s += (d < 10 ? char('0' + d) : char('A' + d - 10));
+        n /= k;
     }
+    reverse(s.begin(), s.end());
+    return s;
+}
 
-    cout << count;
+signed main()
+{
+    int n;
+    cin >> n;
+    int balance = 0;
+    for (int i = 0; i < n; i++)
+    {
+        int one = 0, zero = 0;
+        long long number;
+        cin >> number;
+        string base = toBase(number, 2);
+        for (char &c : base)
+        {
+            if (c == '1')
+                one++;
+            if (c == '0')
+                zero++;
+        }
+        if (zero == one)
+        {
+            balance++;
+        }
+    }
+    cout << balance << "\n";
     return 0;
 }
